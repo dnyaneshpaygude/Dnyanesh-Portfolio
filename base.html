@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ SITE.name }} — Portfolio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="container header">
+    <div style="display:flex;align-items:center;gap:12px">
+      <img src="{{ url_for('static', filename='img/logo.png') }}" class="logo-img" alt="logo">
+      <div>
+        <div style="font-weight:800">{{ SITE.name }}</div>
+        <div style="font-size:13px;color:var(--muted)">{{ SITE.tagline }}</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="container footer">
+    © {{ SITE.name }} • <a href="{{ SITE.social.github }}" style="color:var(--accent)">{{ SITE.social.github.split('https://')[-1] }}</a>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

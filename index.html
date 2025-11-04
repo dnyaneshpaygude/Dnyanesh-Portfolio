@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero" id="home">
+  <div class="intro">
+    <div class="badge">Data Scientist & Web Developer</div>
+    <h1>Hi — I'm {{ SITE.name }}</h1>
+    <p class="tag">{{ SITE.tagline }}</p>
+    <p>{{ SITE.education }}</p>
+    <div style="margin-top:18px">
+      <a href="#projects" class="btn">View Projects</a>
+      <a href="{{ SITE.social.github }}" class="btn" style="margin-left:12px">GitHub</a>
+    </div>
+  </div>
+  <div style="min-width:220px">
+    <div class="card">
+      <h3>Contact</h3>
+      <p style="color:var(--muted)">Email: <a href="mailto:{{ SITE.social.email }}" style="color:var(--accent)">{{ SITE.social.email }}</a></p>
+      <p style="color:var(--muted)">Phone: {{ SITE.social.phone }}</p>
+      <p style="color:var(--muted)">LinkedIn: <a href="{{ SITE.social.linkedin }}" style="color:var(--accent)">{{ SITE.social.linkedin }}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <h2>About</h2>
+  <p>{{ SITE.tagline }}</p>
+  <p>{{ SITE.education }}</p>
+</section>
+
+<section class="section" id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    {% for s in SITE.skills %}
+      <div class="skill">{{ s }}</div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    {% for p in SITE.projects %}
+      <div class="card">
+        <h3>{{ p.title }}</h3>
+        <p>{{ p.desc }}</p>
+        <a href="{{ p.link }}" target="_blank">View on GitHub →</a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <h2>Contact</h2>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for cat, msg in messages %}
+        <div style="padding:10px;margin-bottom:12px;border-radius:8px;background:rgba(255,255,255,0.02);color:{{ 'var(--accent)' if cat=='success' else 'var(--muted)'}}">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="card contact-form">
+    <form action="{{ url_for('send_message') }}" method="POST">
+      <input class="input" type="text" name="name" placeholder="Your name" required>
+      <input class="input" type="email" name="email" placeholder="Your email" required>
+      <textarea class="input" name="message" rows="6" placeholder="Your message" required></textarea>
+      <button class="btn" type="submit">Send Message</button>
+    </form>
+    <p style="color:var(--muted);margin-top:12px">Or email me directly at <a href="mailto:{{ SITE.social.email }}" style="color:var(--accent)">{{ SITE.social.email }}</a></p>
+  </div>
+</section>
+{% endblock %}
